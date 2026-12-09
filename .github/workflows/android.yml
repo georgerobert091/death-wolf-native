@@ -47,8 +47,8 @@ jobs:
 
       - name: Get release SHA-256 fingerprint
         env:
-          SIGNING_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
-          SIGNING_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+          SIGNING_ALIAS: ${{ secrets.SIGNING_ALIAS }}
         run: |
           keytool -list -v \
             -keystore deathwolf-release.jks \
@@ -58,8 +58,8 @@ jobs:
 
       - name: Build signed release APK
         env:
-          SIGNING_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
-          SIGNING_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+          SIGNING_ALIAS: ${{ secrets.SIGNING_ALIAS }}
         run: gradle :app:assembleRelease
 
       - name: Verify APK
