@@ -565,55 +565,75 @@ private fun sendChatMessage(raw: String) {
     }
 }
 
-    private fun handleLocalCommand(command: String): String? {
-        val lower = command.lowercase(Locale.ROOT).trim()
-        if (lower == "list apps" || lower == "show apps" ||
-            lower == "what apps can you open"
-        ) {
-            val labels = packageManager.queryIntentActivities(
-                Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER),
-                PackageManager.MATCH_ALL
-            ).map { it.loadLabel(packageManager).toString() }.distinct().sorted()
-            return if (labels.isEmpty()) "I couldn't find any launchable apps."
-            else "Apps I can launch include: " + labels.take(60).joinToString(", ") +
+    
+private fun handleLocalCommand(command: String): String? {
+    val lower = command.lowercase(Locale.ROOT).trim()
+
+    if (lower == "list apps" || lower == "show apps" ||
+        lower == "what apps can you open"
+    ) {
+        val labels = packageManager.queryIntentActivities(
+            Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER),
+            PackageManager.MATCH_ALL
+        ).map { it.loadLabel(packageManager).toString() }
+            .distinct()
+            .sorted()
+
+        return if (labels.isEmpty()) {
+            "I couldn't find any launchable apps."
+        } else {
+            "Apps I can launch include: " +
+                labels.take(60).joinToString(", ") +
                 if (labels.size > 60) " and more." else "."
         }
+    }
 
-        val isLaunchRequest = lower.startsWith("open ") || lower.startsWith("launch ") ||
-            lower.startsWith("start ") || lower.startsWith("run ")
-        if (isLaunchRequest) {
-            val appName = command.replace(
-                Regex("(?i)^(please\\s+)?(open|launch|start|run)\\s+"), ""
-            ).trim()
-            val apps = packageManager.queryIntentActivities(
-                Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER),
-                PackageManager.MATCH_ALL
+    val isLaunchRequest =
+        lower.startsWith("open ") ||
+        lower.startsWith("launch ") ||
+        lower.startsWith("start ") ||
+        lower.startsWith("run ")
+
+    if (isLaunchRequest) {
+        val appName = command.replace(
+            Regex("(?i)^(please\\s+)?(open|launch|start|run)\\s+"),
+            ""
+        ).trim()
+
+        val apps = packageManager.queryIntentActivities(
+            Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER),
+            PackageManager.MATCH_ALL
+        )
+
+        val match = apps.firstOrNull {
+            it.loadLabel(packageManager).toString()
+                .equals(appName, ignoreCase = true)
+        } ?: apps.firstOrNull {
+            it.loadLabel(packageManager).toString()
+                .contains(appName, ignoreCase = true)
+        }
+
+        if (match != null) {
+            val launch = packageManager.getLaunchIntentForPackage(
+                match.activityInfo.packageName
             )
-            val match = apps.firstOrNull {
-                it.loadLabel(packageManager).toString().equals(appName, true)
-            } ?: apps.firstOrNull {
-                it.loadLabel(packageManager).toString().contains(appName, true)
+
+            if (launch != null) {
+                return try {
+                    launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    startActivity(launch)
+                    "Opening ${match.loadLabel(packageManager)}."
+                } catch (_: Exception) {
+                    "I couldn't open that app. Please try from your app drawer."
+                }
             }
+        }
 
-            if (match != null) {
-                val launch = packageManager.getLaunchIntentForPackage(
-                    match.activityInfo.packageName
-                )
-                if (launch != null) {
-    return try {
-        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        startActivity(launch)
-        "Opening ${match.loadLabel(packageManager)}."
-    } catch (_: Exception) {
-        "I couldn't open that app. Please try from your app drawer."
+        return "I couldn't find a launchable app called \"$appName\". Try “list apps”."
     }
-}
-}
-return "I couldn't find a launchable app called \"$appName\". Try “list apps”."
-}
 
-return null
-    }
+    return null
+}
     private fun speak(message: String) {
         textToSpeech?.speak(message, TextToSpeech.QUEUE_FLUSH, null, "WOLF_REPLY")
     }
