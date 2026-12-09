@@ -794,15 +794,17 @@ private fun DeathWolfHome(
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                    items(messages) { message ->
-       WolfMessageBubble(
-        message = message,
-        maxWidth = 310.dp,
-        userBubbleColor = WolfPurple,
-        assistantBubbleColor = WolfCard,
-        messageTextColor = WolfWhite,
-        actionTint = WolfLightPurple
-    )
-                    }
+                           WolfMessageBubble(
+                        message = message,
+                        maxWidth = 310.dp,
+                        userBubbleColor = WolfPurple,
+                        assistantBubbleColor = WolfCard,
+                        messageTextColor = WolfWhite,
+                        actionTint = WolfLightPurple
+                    )
+                }
+            }
+            }
 
             Column(
                 Modifier.fillMaxWidth().background(WolfCard)
