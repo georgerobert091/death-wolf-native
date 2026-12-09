@@ -635,15 +635,7 @@ private fun handleLocalCommand(command: String): String? {
     return null
 }
     private fun speak(message: String) {
-        items(messages) { message ->
-    WolfMessageBubble(
-        message = message,
-        maxWidth = 310.dp,
-        userBubbleColor = WolfPurple,
-        assistantBubbleColor = WolfCard,
-        messageTextColor = WolfWhite,
-        actionTint = WolfLightPurple
-    )
+    textToSpeech?.speak(message, TextToSpeech.QUEUE_FLUSH, null, "WOLF_REPLY")
 }
 
     private fun closeVoiceScreen() {
