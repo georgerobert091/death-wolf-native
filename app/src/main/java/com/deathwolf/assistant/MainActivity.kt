@@ -146,59 +146,7 @@ private var wolfChat: Chat? = null
                         onClose = { closeVoiceScreen() }
                     )
                 } else {
-                    @Composable
-private fun WolfMessageBubble(
-    message: WolfMessage,
-    maxWidth: androidx.compose.ui.unit.Dp
-) {
-    val clipboard = LocalClipboardManager.current
-
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalAlignment = if (message.isUser)
-            Alignment.End else Alignment.Start
-    ) {
-        Surface(
-            color = if (message.isUser) WolfPurple else WolfCard,
-            shape = RoundedCornerShape(18.dp),
-            modifier = Modifier.widthIn(max = maxWidth)
-        ) {
-            SelectionContainer {
-                Text(
-                    text = message.text,
-                    color = WolfWhite,
-                    fontSize = 14.sp,
-                    lineHeight = 21.sp,
-                    modifier = Modifier.padding(14.dp)
-                )
-            }
-        }
-
-        Row(
-            modifier = Modifier.padding(top = 2.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            IconButton(
-                onClick = {
-                    clipboard.setText(AnnotatedString(message.text))
-                },
-                modifier = Modifier.size(34.dp)
-            ) {
-                Icon(
-                    Icons.Filled.ContentCopy,
-                    contentDescription = "Copy message",
-                    tint = WolfLightPurple
-                )
-            }
-
-            Text(
-                "Long-press to select text",
-                color = Color.Gray,
-                fontSize = 10.sp
-            )
-        }
-    }
-}
+ 
                     DeathWolfHome(
                         messages = chatMessages,
                         assistantEnabled = assistantEnabled,
@@ -710,6 +658,59 @@ return null
         super.onDestroy()
     }
 }
+                   @Composable
+private fun WolfMessageBubble(
+    message: WolfMessage,
+    maxWidth: androidx.compose.ui.unit.Dp
+) {
+    val clipboard = LocalClipboardManager.current
+
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = if (message.isUser)
+            Alignment.End else Alignment.Start
+    ) {
+        Surface(
+            color = if (message.isUser) WolfPurple else WolfCard,
+            shape = RoundedCornerShape(18.dp),
+            modifier = Modifier.widthIn(max = maxWidth)
+        ) {
+            SelectionContainer {
+                Text(
+                    text = message.text,
+                    color = WolfWhite,
+                    fontSize = 14.sp,
+                    lineHeight = 21.sp,
+                    modifier = Modifier.padding(14.dp)
+                )
+            }
+        }
+
+        Row(
+            modifier = Modifier.padding(top = 2.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            IconButton(
+                onClick = {
+                    clipboard.setText(AnnotatedString(message.text))
+                },
+                modifier = Modifier.size(34.dp)
+            ) {
+                Icon(
+                    Icons.Filled.ContentCopy,
+                    contentDescription = "Copy message",
+                    tint = WolfLightPurple
+                )
+            }
+
+            Text(
+                "Long-press to select text",
+                color = Color.Gray,
+                fontSize = 10.sp
+            )
+        }
+    }
+}
 
 @Composable
 private fun DeathWolfHome(
@@ -832,26 +833,7 @@ private fun DeathWolfHome(
                     modifier = Modifier.weight(1f).fillMaxWidth().padding(14.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    items(messages) { message ->
-                        Row(
-                            Modifier.fillMaxWidth(),
-                            horizontalArrangement = if (message.isUser)
-                                Arrangement.End else Arrangement.Start
-                        ) {
-                            Surface(
-                                color = if (message.isUser) WolfPurple else WolfCard,
-                                shape = RoundedCornerShape(18.dp),
-                                modifier = Modifier.widthIn(max = 310.dp)
-                            ) {
-                                Text(
-                                    message.text, color = WolfWhite, fontSize = 14.sp,
-                                    lineHeight = 21.sp, modifier = Modifier.padding(14.dp)
-                                )
-                            }
-                        }
-                    }
-                }
-            }
+                    
 
             Column(
                 Modifier.fillMaxWidth().background(WolfCard)
