@@ -156,7 +156,6 @@ private var wolfChat: Chat? = null
                 }
             }
         }
-            }
 
     override fun onInit(status: Int) {
         if (status == TextToSpeech.SUCCESS) {
