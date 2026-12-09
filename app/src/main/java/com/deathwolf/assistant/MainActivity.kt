@@ -968,8 +968,6 @@ private fun DeathWolfVoiceScreen(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 items(messages) { message ->
-                
-items(messages) { message ->
     WolfMessageBubble(
         message = message,
         maxWidth = 300.dp,
@@ -979,8 +977,9 @@ items(messages) { message ->
         actionTint = WolfLightPurple
     )
 }
+}
 
-            Spacer(Modifier.height(14.dp))
+Spacer(Modifier.height(14.dp))
 
             IconButton(
                 onClick = {
