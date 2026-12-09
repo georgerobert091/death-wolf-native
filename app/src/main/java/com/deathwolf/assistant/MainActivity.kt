@@ -787,26 +787,16 @@ private fun DeathWolfHome(
                     modifier = Modifier.weight(1f).fillMaxWidth().padding(14.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    items(messages) { message ->
-                        Row(
-                            Modifier.fillMaxWidth(),
-                            horizontalArrangement = if (message.isUser)
-                                Arrangement.End else Arrangement.Start
-                        ) {
-                            Surface(
-                                color = if (message.isUser) WolfPurple else WolfCard,
-                                shape = RoundedCornerShape(18.dp),
-                                modifier = Modifier.widthIn(max = 310.dp)
-                            ) {
-                                Text(
-                                    message.text, color = WolfWhite, fontSize = 14.sp,
-                                    lineHeight = 21.sp, modifier = Modifier.padding(14.dp)
-                                )
-                            }
-                        }
+                   items(messages) { message ->
+       WolfMessageBubble(
+        message = message,
+        maxWidth = 310.dp,
+        userBubbleColor = WolfPurple,
+        assistantBubbleColor = WolfCard,
+        messageTextColor = WolfWhite,
+        actionTint = WolfLightPurple
+    )
                     }
-                }
-            }
 
             Column(
                 Modifier.fillMaxWidth().background(WolfCard)
