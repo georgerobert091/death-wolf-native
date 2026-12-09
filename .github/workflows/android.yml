@@ -47,8 +47,8 @@ jobs:
 
       - name: Get release SHA-256 fingerprint
         env:
-          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
-          SIGNING_ALIAS: ${{ secrets.SIGNING_ALIAS }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
         run: |
           keytool -list -v \
             -keystore deathwolf-release.jks \
@@ -58,8 +58,8 @@ jobs:
 
       - name: Build signed release APK
         env:
-          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
-          SIGNING_ALIAS: ${{ secrets.SIGNING_ALIAS }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
         run: gradle :app:assembleRelease
 
       - name: Verify APK
@@ -81,3 +81,4 @@ jobs:
           body: Signed Death Wolf AI Android APK.
           files: app/build/outputs/apk/release/app-release.apk
           fail_on_unmatched_files: true
+          
