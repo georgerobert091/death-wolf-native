@@ -986,27 +986,17 @@ private fun DeathWolfVoiceScreen(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 items(messages) { message ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = if (message.isUser)
-                            Arrangement.End else Arrangement.Start
-                    ) {
-                        Surface(
-                            color = if (message.isUser) WolfPurple else WolfCard,
-                            shape = RoundedCornerShape(18.dp),
-                            modifier = Modifier.widthIn(max = 300.dp)
-                        ) {
-                            Text(
-                                message.text,
-                                color = WolfWhite,
-                                fontSize = 14.sp,
-                                lineHeight = 21.sp,
-                                modifier = Modifier.padding(14.dp)
-                            )
-                        }
-                    }
-                }
-            }
+                
+items(messages) { message ->
+    WolfMessageBubble(
+        message = message,
+        maxWidth = 300.dp,
+        userBubbleColor = WolfPurple,
+        assistantBubbleColor = WolfCard,
+        messageTextColor = WolfWhite,
+        actionTint = WolfLightPurple
+    )
+}
 
             Spacer(Modifier.height(14.dp))
 
