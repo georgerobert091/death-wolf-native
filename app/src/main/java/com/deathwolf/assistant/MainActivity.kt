@@ -157,16 +157,16 @@ private var wolfChat: Chat? = null
             }
         }
 
-    override fun onInit(status: Int) {
-        if (status == TextToSpeech.SUCCESS) {
-            textToSpeech?.language = Locale.getDefault()
-        }
-    }
 
         // A tap on the floating wolf opens this activity with this extra.
         handleOverlayMicrophoneIntent(intent)
     }
 
+    override fun onInit(status: Int) {
+        if (status == TextToSpeech.SUCCESS) {
+            textToSpeech?.language = Locale.getDefault()
+        }
+    }
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
