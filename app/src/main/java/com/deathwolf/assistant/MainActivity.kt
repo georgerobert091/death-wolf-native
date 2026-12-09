@@ -635,16 +635,16 @@ private fun handleLocalCommand(command: String): String? {
     return null
 }
     private fun speak(message: String) {
-        textToSpeech?.speak(message, TextToSpeech.QUEUE_FLUSH, null, "WOLF_REPLY")
-    }
-
-    override fun onInit(status: Int) {
-        if (status == TextToSpeech.SUCCESS) {
-            textToSpeech?.language = Locale.US
-            textToSpeech?.setPitch(0.85f)
-            textToSpeech?.setSpeechRate(0.95f)
-        }
-    }
+        items(messages) { message ->
+    WolfMessageBubble(
+        message = message,
+        maxWidth = 310.dp,
+        userBubbleColor = WolfPurple,
+        assistantBubbleColor = WolfCard,
+        messageTextColor = WolfWhite,
+        actionTint = WolfLightPurple
+    )
+}
 
     private fun closeVoiceScreen() {
         stopVoiceInput(resumeWakeWord = false)
