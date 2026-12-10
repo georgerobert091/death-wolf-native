@@ -235,6 +235,7 @@ private var wolfChat: Chat? = null
         currentConversationId = latest.id
         chatMessages.clear()
         chatMessages.addAll(latest.messages)
+  }     
     
 private fun openSavedConversation(id: String) {
     saveCurrentConversation()
@@ -255,8 +256,6 @@ private fun startNewConversation() {
     currentConversationId = null
     chatMessages.clear()
     wolfChat = null
-}
-
 }
 
     private fun saveCurrentConversation() {
