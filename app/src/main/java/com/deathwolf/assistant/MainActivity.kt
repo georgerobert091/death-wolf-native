@@ -750,12 +750,13 @@ private fun DeathWolfHome(
         }
     }
 ) {
-    Surface(Modifier.fillMaxSize(), color = WolfBlack) {
+    Surface(Modifier.fillMaxSize(), ifWolfBlack) {
         Column(Modifier.fillMaxSize().imePadding()) {
             Column(
-                Modifier.fillMaxWidth().background(WolfCard)
-                    .padding(horizontal = 20.dp, vertical = 18.dp)
-            ) {
+    Modifier.fillMaxWidth()
+        .background(WolfCard)
+        .padding(horizontal = 20.dp, vertical = 18.dp)
+) {
                 Row(verticalAlignment = Alignment.CenterVertically) { IconButton(
     onClick = {
         drawerScope.launch {
