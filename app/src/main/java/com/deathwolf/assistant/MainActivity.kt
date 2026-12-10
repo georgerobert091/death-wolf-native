@@ -686,7 +686,13 @@ private fun DeathWolfHome(
 ) {
     var input by remember { mutableStateOf("") }
     val listState = rememberLazyListState()
+    var selectedPage by remember { mutableStateOf("Chat") }
+    val drawerState = rememberDrawerState(
+    initialValue = DrawerValue.Closed
+)
 
+    val drawerScope = rememberCoroutineScope()
+    
     LaunchedEffect(messages.size) {
         if (messages.isNotEmpty()) listState.animateScrollToItem(messages.lastIndex)
     }
