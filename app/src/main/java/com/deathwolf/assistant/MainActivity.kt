@@ -634,7 +634,7 @@ private fun sendChatMessage(raw: String) {
     if (text.isEmpty()) return
 
     chatMessages.add(WolfMessage(text, true))
-
+    saveCurrentConversation()
     // Handle phone commands locally before contacting Gemini.
     val localResponse = handleLocalCommand(text)
 
