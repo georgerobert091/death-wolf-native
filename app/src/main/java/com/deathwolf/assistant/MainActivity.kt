@@ -695,7 +695,8 @@ private fun sendChatMessage(raw: String) {
 
                 chatMessages[responseIndex] =
                     WolfMessage(message, false)
-
+                saveCurrentConversation()
+                
                 speak(message)
             }
         }
