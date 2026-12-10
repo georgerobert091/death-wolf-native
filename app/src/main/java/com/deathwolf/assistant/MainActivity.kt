@@ -123,7 +123,8 @@ private var wolfChat: Chat? = null
             "6Le9ahYuAAAAADcHX-JsZWwCxeq1j6L4huvc6bTx"
         )
     )
-
+    loadSavedConversations()
+    restoreLatestConversation()
       // Restore the user's previous setting instead of switching Assistant Mode off on every launch.
         assistantEnabled = getPreferences(MODE_PRIVATE)
             .getBoolean("assistant_enabled", false)
@@ -175,6 +176,121 @@ private var wolfChat: Chat? = null
         handleOverlayMicrophoneIntent(intent)
     }
 
+    
+    private fun loadSavedConversations() {
+        savedConversations.clear()
+
+        val raw = getPreferences(MODE_PRIVATE)
+            .getString("saved_conversations", "[]") ?: "[]"
+
+        try {
+            val array = JSONArray(raw)
+
+            for (i in 0 until array.length()) {
+                val item = array.optJSONObject(i) ?: continue
+                val messageArray = item.optJSONArray("messages")
+                    ?: JSONArray()
+
+                val restoredMessages = mutableListOf<WolfMessage>()
+
+                for (j in 0 until messageArray.length()) {
+                    val message = messageArray.optJSONObject(j)
+                        ?: continue
+
+                    val messageText = message.optString("text", "")
+                    if (messageText.isNotBlank()) {
+                        restoredMessages.add(
+                            WolfMessage(
+                                messageText,
+                                message.optBoolean("isUser", false)
+                            )
+                        )
+                    }
+                }
+
+                savedConversations.add(
+                    WolfConversation(
+                        id = item.optString("id", UUID.randomUUID().toString()),
+                        title = item.optString("title", "New conversation"),
+                        messages = restoredMessages,
+                        updatedAt = item.optLong("updatedAt", 0L)
+                    )
+                )
+            }
+
+            savedConversations.sortByDescending { it.updatedAt }
+
+        } catch (e: Exception) {
+            android.util.Log.e(
+                "DeathWolfAI",
+                "Could not load saved conversations",
+                e
+            )
+        }
+    }
+
+    private fun restoreLatestConversation() {
+        val latest = savedConversations.firstOrNull() ?: return
+
+        currentConversationId = latest.id
+        chatMessages.clear()
+        chatMessages.addAll(latest.messages)
+    }
+
+    private fun saveCurrentConversation() {
+        if (chatMessages.isEmpty()) return
+
+        val conversationId = currentConversationId
+            ?: UUID.randomUUID().toString().also {
+                currentConversationId = it
+            }
+
+        val title = chatMessages
+            .firstOrNull { it.isUser }
+            ?.text
+            ?.take(40)
+            ?: "New conversation"
+
+        val conversation = WolfConversation(
+            id = conversationId,
+            title = title,
+            messages = chatMessages.toList(),
+            updatedAt = System.currentTimeMillis()
+        )
+
+        savedConversations.removeAll {
+            it.id == conversationId
+        }
+        savedConversations.add(0, conversation)
+
+        val array = JSONArray()
+
+        savedConversations.forEach { saved ->
+            val messageArray = JSONArray()
+
+            saved.messages.forEach { message ->
+                messageArray.put(
+                    JSONObject()
+                        .put("text", message.text)
+                        .put("isUser", message.isUser)
+                )
+            }
+
+            array.put(
+                JSONObject()
+                    .put("id", saved.id)
+                    .put("title", saved.title)
+                    .put("updatedAt", saved.updatedAt)
+                    .put("messages", messageArray)
+            )
+        }
+
+        getPreferences(MODE_PRIVATE)
+            .edit()
+            .putString("saved_conversations", array.toString())
+            .apply()
+    }
+    
     override fun onInit(status: Int) {
         if (status == TextToSpeech.SUCCESS) {
             textToSpeech?.language = Locale.getDefault()
