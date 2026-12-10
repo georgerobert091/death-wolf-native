@@ -65,6 +65,12 @@ private val WolfCard = Color(0xFF1A1026)
 private val WolfWhite = Color(0xFFF7F0FF)
 
 data class WolfMessage(val text: String, val isUser: Boolean)
+data class WolfConversation(
+    val id: String,
+    val title: String,
+    val messages: List<WolfMessage>,
+    val updatedAt: Long
+)
 
 class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
     private var textToSpeech: TextToSpeech? = null
