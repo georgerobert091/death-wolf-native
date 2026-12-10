@@ -1,5 +1,7 @@
 package com.deathwolf.assistant
-
+import org.json.JSONArray
+import org.json.JSONObject
+import java.util.UUID
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -75,6 +77,10 @@ data class WolfConversation(
 class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
     private var textToSpeech: TextToSpeech? = null
     private val chatMessages = mutableStateListOf<WolfMessage>()
+    private val savedConversations =
+    mutableStateListOf<WolfConversation>()
+
+    private var currentConversationId: String? = null
     private var assistantEnabled by mutableStateOf(false)
     private var permissionDenied by mutableStateOf(false)
     private var voiceStatus by mutableStateOf("Ready for voice input")
