@@ -661,7 +661,8 @@ private fun sendChatMessage(raw: String) {
 
                 chatMessages[responseIndex] =
                     WolfMessage(answer, false)
-
+                 saveCurrentConversation()
+                 
                 speak(answer)
 
             } catch (e: kotlinx.coroutines.TimeoutCancellationException) {
