@@ -676,7 +676,8 @@ private fun sendChatMessage(raw: String) {
                     "Wolf's request timed out. The AI service may be busy. Please try again."
 
                 chatMessages[responseIndex] =
-                    WolfMessage(message, false)
+                    WolfMessage(message, false) 
+                saveCurrentConversation()
 
                 speak(message)
 
