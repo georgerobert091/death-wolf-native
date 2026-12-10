@@ -697,6 +697,58 @@ private fun DeathWolfHome(
         if (messages.isNotEmpty()) listState.animateScrollToItem(messages.lastIndex)
     }
 
+    ModalNavigationDrawer(
+    drawerState = drawerState,
+    drawerContent = {
+        ModalDrawerSheet(
+            drawerContainerColor = WolfCard,
+            drawerContentColor = WolfWhite
+        ) {
+            Spacer(Modifier.height(24.dp))
+
+            Text(
+                "DEATH WOLF AI",
+                color = WolfLightPurple,
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Black,
+                modifier = Modifier.padding(20.dp)
+            )
+
+            HorizontalDivider(color = WolfPurple)
+
+            listOf(
+                "Chat",
+                "Images",
+                "Library",
+                "Customize Wolf",
+                "Projects",
+                "Remote",
+                "Explore",
+                "Chat History",
+                "Settings"
+            ).forEach { page ->
+                NavigationDrawerItem(
+                    label = { Text(page) },
+                    selected = selectedPage == page,
+                    onClick = {
+                        selectedPage = page
+                        drawerScope.launch {
+                            drawerState.close()
+                        }
+                    },
+                    colors = NavigationDrawerItemDefaults.colors(
+                        selectedContainerColor = WolfPurple,
+                        selectedTextColor = Color.White,
+                        unselectedTextColor = WolfWhite
+                    ),
+                    modifier = Modifier.padding(
+                        horizontal = 12.dp
+                    )
+                )
+            }
+        }
+    }
+) {
     Surface(Modifier.fillMaxSize(), color = WolfBlack) {
         Column(Modifier.fillMaxSize().imePadding()) {
             Column(
