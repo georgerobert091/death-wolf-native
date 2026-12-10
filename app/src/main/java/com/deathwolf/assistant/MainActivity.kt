@@ -639,10 +639,10 @@ private fun sendChatMessage(raw: String) {
     val localResponse = handleLocalCommand(text)
 
     if (localResponse != null) {
-        chatMessages.add(WolfMessage(localResponse, false))
-        speak(localResponse)
-        return
-        saveCurrentConversation()
+    chatMessages.add(WolfMessage(localResponse, false))
+    saveCurrentConversation()
+    speak(localResponse)
+    return
     }
 
     // Display a temporary response.
