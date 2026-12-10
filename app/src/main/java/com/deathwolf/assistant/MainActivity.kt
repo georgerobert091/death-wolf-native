@@ -750,13 +750,25 @@ private fun DeathWolfHome(
         }
     }
 ) {
-    Surface(Modifier.fillMaxSize(), ifWolfBlack) {
-        Column(Modifier.fillMaxSize().imePadding()) {
-            Column(
-    Modifier.fillMaxWidth()
-        .background(WolfCard)
-        .padding(horizontal = 20.dp, vertical = 18.dp)
+   Surface(
+    modifier = Modifier.fillMaxSize(),
+    color = WolfBlack
 ) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .imePadding()
+    ) {
+        if (selectedPage == "Chat") {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(WolfCard)
+                    .padding(
+                        horizontal = 20.dp,
+                        vertical = 18.dp
+                    )
+            ) {
                 Row(verticalAlignment = Alignment.CenterVertically) { IconButton(
     onClick = {
         drawerScope.launch {
