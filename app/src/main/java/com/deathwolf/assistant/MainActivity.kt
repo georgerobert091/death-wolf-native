@@ -972,15 +972,49 @@ private fun DeathWolfHome(
                         shape = RoundedCornerShape(14.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = WolfPurple),
                         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp)
-                    ) {
+                                        ) {
                         Text("SEND", color = Color.White, fontWeight = FontWeight.Bold)
                     }
+                }
+            }
+        } else {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(
+                    selectedPage,
+                    color = WolfWhite,
+                    fontSize = 26.sp,
+                    fontWeight = FontWeight.Bold
+                )
+
+                Spacer(Modifier.height(12.dp))
+
+                Text(
+                    "This section is coming soon.",
+                    color = Color.LightGray,
+                    fontSize = 14.sp
+                )
+
+                Spacer(Modifier.height(24.dp))
+
+                Button(
+                    onClick = { selectedPage = "Chat" },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = WolfPurple
+                    )
+                ) {
+                    Text("Back to Chat", color = Color.White)
                 }
             }
         }
     }
 }
-}    
+}
 
 @Composable
 private fun DeathWolfVoiceScreen(
