@@ -150,10 +150,7 @@ private var wolfChat: Chat? = null
                     DeathWolfVoiceScreen(
                         messages = chatMessages,
                         voiceStatus = voiceStatus,
-isListening = isListening,
-savedConversations = savedConversations,
-onOpenConversation = { openSavedConversation(it) },
-onNewConversation = { startNewConversation() }
+                        isListening = isListening,
                         onVoiceInput = { startVoiceInput() },
                         onStopVoiceInput = { stopVoiceInput() },
                         onClose = { closeVoiceScreen() }
