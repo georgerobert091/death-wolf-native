@@ -642,6 +642,7 @@ private fun sendChatMessage(raw: String) {
         chatMessages.add(WolfMessage(localResponse, false))
         speak(localResponse)
         return
+        saveCurrentConversation()
     }
 
     // Display a temporary response.
