@@ -839,7 +839,10 @@ private fun DeathWolfHome(
     onVoiceInput: () -> Unit,
     onStopVoiceInput: () -> Unit,
     voiceStatus: String,
-    isListening: Boolean
+isListening: Boolean,
+savedConversations: List<WolfConversation>,
+onOpenConversation: (String) -> Unit,
+onNewConversation: () -> Unit
 ) {
     var input by remember { mutableStateOf("") }
     val listState = rememberLazyListState()
