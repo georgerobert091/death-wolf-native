@@ -165,7 +165,10 @@ private var wolfChat: Chat? = null
                         onVoiceInput = { startVoiceInput() },
                         onStopVoiceInput = { stopVoiceInput() },
                         voiceStatus = voiceStatus,
-                        isListening = isListening
+isListening = isListening,
+savedConversations = savedConversations,
+onOpenConversation = { openSavedConversation(it) },
+onNewConversation = { startNewConversation() }
                     )
                 }
             }
