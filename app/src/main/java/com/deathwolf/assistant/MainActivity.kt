@@ -28,6 +28,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -755,7 +756,19 @@ private fun DeathWolfHome(
                 Modifier.fillMaxWidth().background(WolfCard)
                     .padding(horizontal = 20.dp, vertical = 18.dp)
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(verticalAlignment = Alignment.CenterVertically) { IconButton(
+    onClick = {
+        drawerScope.launch {
+            drawerState.open()
+        }
+    }
+) {
+    Icon(
+        Icons.Filled.Menu,
+        contentDescription = "Open menu",
+        tint = WolfLightPurple
+    )
+                }
                     Image(
                         painter = painterResource(id = R.drawable.wolf_logo),
                         contentDescription = "Death Wolf logo",
