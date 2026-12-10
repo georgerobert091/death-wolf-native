@@ -967,6 +967,7 @@ private fun DeathWolfHome(
         }
     }
 }
+}    
 
 @Composable
 private fun DeathWolfVoiceScreen(
